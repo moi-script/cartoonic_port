@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moi | Creative Developer Portfolio 🚀</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Poppins', sans-serif; }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-20px); } }
+        @keyframes bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        @keyframes wiggle { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
+        @keyframes blob { 0%, 100% { border-radius: 60% 40% 30% 70%/60% 30% 70% 40%; } 50% { border-radius: 30% 60% 70% 40%/50% 60% 30% 60%; } }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .float { animation: float 3s ease-in-out infinite; }
+        .float-delay { animation: float 3s ease-in-out infinite 0.5s; }
+        .bounce { animation: bounce 2s ease-in-out infinite; }
+        .wiggle:hover { animation: wiggle 0.5s ease-in-out; }
+        .blob { animation: blob 7s ease-in-out infinite; }
+        .slide-in { animation: slideIn 0.6s ease-out forwards; }
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+        .tag-bubble {
+            transition: all 0.3s ease;
+        }
+        .tag-bubble:hover {
+            transform: scale(1.1) rotate(-3deg);
+        }
+        .project-card {
+            opacity: 1;
+            transition: all 0.3s ease;
+        }
+        .project-card.hidden {
+            opacity: 0;
+            transform: scale(0.8);
+            display: none;
+        }
+        .btn-glow {
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+        .btn-glow:hover {
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+            transform: scale(1.05);
+        }
+        .skill-bar {
+            height: 12px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .skill-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #fff, #f0f0f0);
+            border-radius: 999px;
+            animation: fillBar 2s ease-out forwards;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        @keyframes fillBar { from { width: 0; } }
+    </style>
+</head>
+<body class="text-white">
+    <nav class="fixed top-6 left-1/2 transform -translate-x-1/2 z-50 slide-in">
+        <div class="glassmorphism rounded-full px-8 py-4 shadow-2xl">
+            <div class="flex items-center gap-8">
+                <a href="#home" class="text-2xl font-bold wiggle cursor-pointer">🚀 Moi</a>
+                <div class="hidden md:flex gap-6 font-medium">
+                    <a href="#projects" class="hover:scale-110 transition">Projects</a>
+                    <a href="#skills" class="hover:scale-110 transition">Skills</a>
+                    <a href="#about" class="hover:scale-110 transition">About</a>
+                </div>
+                <a href="#contact" class="bg-white text-purple-600 px-6 py-2 rounded-full font-bold hover:scale-105 transition shadow-lg">
+                    Hire Me!
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="min-h-screen flex items-center justify-center px-6 pt-20">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 slide-in">
+                    <div class="inline-flex items-center glassmorphism rounded-full px-6 py-3 gap-3">
+                        <span class="relative flex h-3 w-3">
+                            <span class="animate-ping absolute h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                            <span class="relative rounded-full h-3 w-3 bg-green-500"></span>
+                        </span>
+                        <span class="text-sm font-medium">Available for Freelance</span>
+                    </div>
+
+                    <h1 class="text-6xl md:text-8xl font-bold leading-tight">
+                        Hey! I'm<br/>
+                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-yellow-300 via-pink-300 to-purple-300">
+                            Moi
+                        </span> 👋
+                    </h1>
+
+                    <p class="text-xl md:text-2xl text-white/90 leading-relaxed">
+                        A <span class="font-bold text-yellow-300">Full-Stack Wizard</span> crafting magical web experiences with 
+                        <span class="font-bold text-pink-300">AI superpowers</span> ✨
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <a href="#projects" class="btn-glow bg-white text-purple-600 px-8 py-4 rounded-full font-bold text-lg inline-block">
+                            View My Work
+                        </a>
+                        <a href="https://github.com/moi-script" target="_blank" class="glassmorphism px-8 py-4 rounded-full font-bold text-lg inline-block hover:scale-105 transition">
+                            GitHub →
+                        </a>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="relative w-full max-w-md mx-auto aspect-square">
+                        <div class="absolute inset-0 bg-gradient-to-br from-purple-400 to-pink-400 blob rounded-full"></div>
+                        
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-9xl mb-4 bounce">💻</div>
+                                <div class="glassmorphism rounded-2xl p-4 inline-block">
+                                    <p class="font-bold text-xl">{"code": "awesome"}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="absolute top-10 -left-10 bg-white rounded-2xl p-4 shadow-2xl float wiggle cursor-pointer">
+                            <span class="text-4xl">⚛️</span>
+                        </div>
+                        <div class="absolute top-20 -right-10 bg-white rounded-2xl p-4 shadow-2xl float-delay wiggle cursor-pointer">
+                            <span class="text-4xl">🤖</span>
+                        </div>
+                        <div class="absolute bottom-20 -left-10 bg-white rounded-2xl p-4 shadow-2xl float wiggle cursor-pointer">
+                            <span class="text-4xl">🚀</span>
+                        </div>
+                        <div class="absolute bottom-10 -right-10 bg-white rounded-2xl p-4 shadow-2xl float-delay wiggle cursor-pointer">
+                            <span class="text-4xl">⚡</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl md:text-6xl font-bold mb-4">My Superpowers 🦸</h2>
+                <p class="text-xl text-white/90">Technologies I use to build amazing things</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glassmorphism rounded-3xl p-8 card-hover">
+                    <div class="text-6xl mb-6 text-center bounce">🎨</div>
+                    <h3 class="text-2xl font-bold mb-6 text-center">Frontend Magic</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">React.js</span>
+                                <span class="text-white/80">95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="width: 95%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Tailwind CSS</span>
+                                <span class="text-white/80">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="width: 90%; animation-delay: 0.2s;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Next.js</span>
+                                <span class="text-white/80">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="width: 85%; animation-delay: 0.4s;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glassmorphism rounded-3xl p-8 card-hover">
+                    <div class="text-6xl mb-6 text-center bounce">⚙️</div>
+                    <h3 class="text-2xl font-bold mb-6 text-center">Backend Power</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Node.js</span>
+                                <span class="text-white/80">92%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="width: 92%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Express.js</span>
+                                <span class="text-white/80">88%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="width: 88%; animation-delay: 0.2s;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">MongoDB</span>
+                                <span class="text-white/80">87%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="width: 87%; animation-delay: 0.4s;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glassmorphism rounded-3xl p-8 card-hover">
+                    <div class="text-6xl mb-6 text-center bounce">🤖</div>
+                    <h3 class="text-2xl font-bold mb-6 text-center">AI Integration</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">OpenAI API</span>
+                                <span class="text-white/80">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="width: 90%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">OCR/Tesseract</span>
+                                <span class="text-white/80">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="width: 85%; animation-delay: 0.2s;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Machine Learning</span>
+                                <span class="text-white/80">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="width: 80%; animation-delay: 0.4s;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl md:text-6xl font-bold mb-4">Cool Stuff I Built 🎯</h2>
+                <p class="text-xl text-white/90">Check out my favorite projects</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="filter-btn btn-glow bg-white text-purple-600 px-6 py-3 rounded-full font-bold" data-filter="all">
+                    All Projects 🌟
+                </button>
+                <button class="filter-btn glassmorphism px-6 py-3 rounded-full font-bold hover:scale-105 transition" data-filter="ai">
+                    AI Powered 🤖
+                </button>
+                <button class="filter-btn glassmorphism px-6 py-3 rounded-full font-bold hover:scale-105 transition" data-filter="fullstack">
+                    Full-Stack 💻
+                </button>
+                <button class="filter-btn glassmorphism px-6 py-3 rounded-full font-bold hover:scale-105 transition" data-filter="api">
+                    API & Backend ⚙️
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+                
+                <div class="project-card glassmorphism rounded-3xl overflow-hidden card-hover" data-category="ai fullstack">
+                    <div class="relative h-48 bg-gradient-to-br from-purple-400 to-pink-400 flex items-center justify-center overflow-hidden">
+                        <span class="text-8xl hover:scale-125 transition-transform duration-300">📄</span>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-white/90 backdrop-blur-xl px-3 py-1 rounded-full text-xs font-bold text-purple-600">⭐ Featured</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">SmartDoc OCR 🧠</h3>
+                        <p class="text-white/80 mb-4 leading-relaxed">
+                            AI-powered document scanner that extracts text from receipts using Tesseract OCR and categorizes expenses with GPT-4.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tag-bubble bg-blue-400/30 px-3 py-1 rounded-full text-xs font-semibold">React</span>
+                            <span class="tag-bubble bg-green-400/30 px-3 py-1 rounded-full text-xs font-semibold">Node.js</span>
+                            <span class="tag-bubble bg-purple-400/30 px-3 py-1 rounded-full text-xs font-semibold">MongoDB</span>
+                            <span class="tag-bubble bg-pink-400/30 px-3 py-1 rounded-full text-xs font-semibold">OpenAI</span>
+                        </div>
+                        <button class="w-full bg-white text-purple-600 py-3 rounded-2xl font-bold hover:bg-purple-100 transition">
+                            View Project →
+                        </button>
+                    </div>
+                </div>
+
+                <div class="project-card glassmorphism rounded-3xl overflow-hidden card-hover" data-category="api fullstack">
+                    <div class="relative h-48 bg-gradient-to-br from-blue-400 to-cyan-400 flex items-center justify-center">
+                        <span class="text-8xl hover:scale-125 transition-transform duration-300">💰</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">SpendTrace API 📊</h3>
+                        <p class="text-white/80 mb-4 leading-relaxed">
+                            High-performance REST API for finance tracking with role-based auth and data aggregation pipelines.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tag-bubble bg-blue-400/30 px-3 py-1 rounded-full text-xs font-semibold">PostgreSQL</span>
+                            <span class="tag-bubble bg-yellow-400/30 px-3 py-1 rounded-full text-xs font-semibold">Express</span>
+                            <span class="tag-bubble bg-cyan-400/30 px-3 py-1 rounded-full text-xs font-semibold">Docker</span>
+                        </div>
+                        <button class="w-full bg-white text-blue-600 py-3 rounded-2xl font-bold hover:bg-blue-100 transition">
+                            View Project →
+                        </button>
+                    </div>
+                </div>
+
+                <div class="project-card glassmorphism rounded-3xl overflow-hidden card-hover" data-category="ai">
+                    <div class="relative h-48 bg-gradient-to-br from-green-400 to-emerald-400 flex items-center justify-center">
+                        <span class="text-8xl hover:scale-125 transition-transform duration-300">🤖</span>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-white/90 backdrop-blur-xl px-3 py-1 rounded-full text-xs font-bold text-green-600">🔥 New</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">AI Chatbot Suite 💬</h3>
+                        <p class="text-white/80 mb-4 leading-relaxed">
+                            Custom chatbot framework with personality training and context memory powered by GPT-4 Turbo.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tag-bubble bg-purple-400/30 px-3 py-1 rounded-full text-xs font-semibold">Python</span>
+                            <span class="tag-bubble bg-pink-400/30 px-3 py-1 rounded-full text-xs font-semibold">OpenAI</span>
+                            <span class="tag-bubble bg-blue-400/30 px-3 py-1 rounded-full text-xs font-semibold">FastAPI</span>
+                        </div>
+                        <button class="w-full bg-white text-green-600 py-3 rounded-2xl font-bold hover:bg-green-100 transition">
+                            View Project →
+                        </button>
+                    </div>
+                </div>
+
+                <div class="project-card glassmorphism rounded-3xl overflow-hidden card-hover" data-category="fullstack">
+                    <div class="relative h-48 bg-gradient-to-br from-orange-400 to-red-400 flex items-center justify-center">
+                        <span class="text-8xl hover:scale-125 transition-transform duration-300">🛒</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">ShopFlow E-Commerce 🛍️</h3>
+                        <p class="text-white/80 mb-4 leading-relaxed">
+                            Full e-commerce platform with payment integration and real-time order tracking.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tag-bubble bg-blue-400/30 px-3 py-1 rounded-full text-xs font-semibold">Next.js</span>
+                            <span class="tag-bubble bg-green-400/30 px-3 py-1 rounded-full text-xs font-semibold">Stripe</span>
+                            <span class="tag-bubble bg-purple-400/30 px-3 py-1 rounded-full text-xs font-semibold">Redis</span>
+                        </div>
+                        <button class="w-full bg-white text-orange-600 py-3 rounded-2xl font-bold hover:bg-orange-100 transition">
+                            View Project →
+                        </button>
+                    </div>
+                </div>
+
+                <div class="project-card glassmorphism rounded-3xl overflow-hidden card-hover" data-category="fullstack">
+                    <div class="relative h-48 bg-gradient-to-br from-indigo-400 to-purple-400 flex items-center justify-center">
+                        <span class="text-8xl hover:scale-125 transition-transform duration-300">📱</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">Social Connect App 📲</h3>
+                        <p class="text-white/80 mb-4 leading-relaxed">
+                            Social media platform with real-time messaging and image uploads.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tag-bubble bg-blue-400/30 px-3 py-1 rounded-full text-xs font-semibold">React Native</span>
+                            <span class="tag-bubble bg-green-400/30 px-3 py-1 rounded-full text-xs font-semibold">Socket.io</span>
+                            <span class="tag-bubble bg-orange-400/30 px-3 py-1 rounded-full text-xs font-semibold">AWS S3</span>
+                        </div>
+                        <button class="w-full bg-white text-indigo-600 py-3 rounded-2xl font-bold hover:bg-indigo-100 transition">
+                            View Project →
+                        </button>
+                    </div>
+                </div>
+
+                <div class="project-card glassmorphism rounded-3xl overflow-hidden card-hover" data-category="api">
+                    <div class="relative h-48 bg-gradient-to-br from-yellow-400 to-orange-400 flex items-center justify-center">
+                        <span class="text-8xl hover:scale-125 transition-transform duration-300">⚡</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">Lightning API Gateway 🚀</h3>
+                        <p class="text-white/80 mb-4 leading-relaxed">
+                            Ultra-fast API gateway with rate limiting and authentication.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tag-bubble bg-green-400/30 px-3 py-1 rounded-full text-xs font-semibold">Node.js</span>
+                            <span class="tag-bubble bg-red-400/30 px-3 py-1 rounded-full text-xs font-semibold">Redis</span>
+                            <span class="tag-bubble bg-blue-400/30 px-3 py-1 rounded-full text-xs font-semibold">JWT</span>
+                        </div>
+                        <button class="w-full bg-white text-yellow-600 py-3 rounded-2xl font-bold hover:bg-yellow-100 transition">
+                            View Project →
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="glassmorphism rounded-3xl p-12">
+                <div class="text-center mb-12">
+                    <h2 class="text-5xl md:text-6xl font-bold mb-4">My Development Process 🎯</h2>
+                    <p class="text-xl text-white/90">How I transform ideas into reality</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center group">
+                        <div class="bg-white rounded-full w-24 h-24 mx-auto mb-6 flex items-center justify-center text-5xl group-hover:scale-110 transition-transform shadow-2xl">
+                            🎨
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">1. Design</h3>
+                        <p class="text-white/80">
+                            Start with wireframes and user flows. Design matters!
+                        </p>
+                    </div>
+
+                    <div class="text-center group">
+                        <div class="bg-white rounded-full w-24 h-24 mx-auto mb-6 flex items-center justify-center text-5xl group-hover:scale-110 transition-transform shadow-2xl">
+                            💻
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">2. Build</h3>
+                        <p class="text-white/80">
+                            Write clean, scalable code. Test every feature!
+                        </p>
+                    </div>
+
+                    <div class="text-center group">
+                        <div class="bg-white rounded-full w-24 h-24 mx-auto mb-6 flex items-center justify-center text-5xl group-hover:scale-110 transition-transform shadow-2xl">
+                            🚀
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">3. Deploy</h3>
+                        <p class="text-white/80">
+                            Ship it! Monitor and iterate for perfection.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-12 text-center">
+                    <div class="inline-flex items-center gap-4 glassmorphism rounded-full px-8 py-4">
+                        <span class="font-bold text-lg">Coffee consumed:</span>
+                        <div class="flex gap-1">
+                            <span class="text-3xl">☕</span>
+                            <span class="text-3xl">☕</span>
+                            <span class="text-3xl">☕</span>
+                            <span class="text-3xl">☕</span>
+                            <span class="text-3xl">☕</span>
+                        </div>
+                        <span class="font-bold text-lg">= ∞</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 px-6">
+        <div class="max-w-3xl mx-auto">
+            <div class="glassmorphism rounded-3xl p-12 text-center">
+                <h2 class="text-5xl md:text-6xl font-bold mb-4">Let's Build Something Amazing! 🚀</h2>
+                <p class="text-xl text-white/90 mb-10">
+                    Have a project in mind? Let's turn your ideas into reality!
+                </p>
+
+                <form class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <input type="text" placeholder="Your Name 👤" 
+                            class="w-full px-6 py-4 rounded-2xl bg-white/20 backdrop-blur-xl border border-white/30 text-white placeholder-white/60 focus:outline-none focus:ring-4 focus:ring-white/30 transition">
+                        <input type="email" placeholder="Your Email 📧" 
+                            class="w-full px-6 py-4 rounded-2xl bg-white/20 backdrop-blur-xl border border-white/30 text-white placeholder-white/60 focus:outline-none focus:ring-4 focus:ring-white/30 transition">
+                    </div>
+                    <textarea placeholder="Tell me about your project... 💭" rows="6" 
+                        class="w-full px-6 py-4 rounded-2xl bg-white/20 backdrop-blur-xl border border-white/30 text-white placeholder-white/60 focus:outline-none focus:ring-4 focus:ring-white/30 transition resize-none"></textarea>
+                    
+                    <button type="submit" class="w-full btn-glow bg-white text-purple-600 py-5 rounded-2xl font-bold text-lg">
+                        Send Message 🎉
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-8 text-center text-white/80">
+        <p class="text-lg">
+            Made with <span class="text-red-400 text-2xl">❤️</span> and lots of <span class="text-yellow-400">☕</span> by Moi
+        </p>
+        <p class="mt-2">© 2026 - Crafting Digital Magic ✨</p>
+    </footer>
+
+    <script>
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const filter = button.dataset.filter;
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('bg-white', 'text-purple-600', 'btn-glow');
+                    btn.classList.add('glassmorphism');
+                });
+                button.classList.remove('glassmorphism');
+                button.classList.add('bg-white', 'text-purple-600', 'btn-glow');
+                projectCards.forEach(card => {
+                    const categories = card.dataset.category.split(' ');
+                    if (filter === 'all' || categories.includes(filter)) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
+
+        projectCards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(50px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
